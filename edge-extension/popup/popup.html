@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadence LinkedIn Sync</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="bar bar-1"></span>
+          <span class="bar bar-2"></span>
+          <span class="bar bar-3"></span>
+        </div>
+        <div>
+          <h1 class="brand-title">Cadence</h1>
+          <p class="brand-sub">LinkedIn Sync</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">
+          <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button id="settingsToggleBtn" class="icon-btn" type="button" title="Firebase settings" aria-label="Firebase settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Settings Panel (Collapsible) -->
+    <section id="settingsPanel" class="card settings-panel hidden">
+      <div class="section-header">
+        <span class="section-title">Firebase Connection</span>
+        <button id="closeSettingsBtn" class="text-btn" type="button">Done</button>
+      </div>
+      <form id="settingsForm" class="form-stack">
+        <label class="field">
+          <span>Project ID</span>
+          <input id="cfgProjectId" type="text" placeholder="cadence-tracker-261212" required />
+        </label>
+        <label class="field">
+          <span>Web API Key</span>
+          <input id="cfgApiKey" type="password" placeholder="AIzaSy..." required />
+        </label>
+        <label class="field">
+          <span>Collection Path</span>
+          <input id="cfgCollectionPath" type="text" placeholder="users/{uid}/applications" required />
+        </label>
+        <button id="saveSettingsBtn" class="btn btn-secondary" type="submit">Save Configuration</button>
+      </form>
+      <p class="hint">
+        Uses Firebase Auth &amp; Firestore REST APIs directly — zero remote CDN scripts.
+      </p>
+    </section>
+
+    <!-- Status Alert Banner -->
+    <div id="statusBanner" class="banner hidden" role="status"></div>
+
+    <!-- Auth Section -->
+    <section id="authCard" class="card">
+      <div id="signedOutView">
+        <div class="section-header">
+          <span class="section-title">Sign in to Cadence</span>
+          <span id="configBadge" class="pill pill-muted">API Key needed</span>
+        </div>
+        <form id="loginForm" class="form-stack">
+          <label class="field">
+            <span>Email</span>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="••••••••" required />
+          </label>
+          <button id="signInBtn" class="btn btn-primary" type="submit">Sign In</button>
+        </form>
+      </div>
+
+      <div id="signedInView" class="signed-in-row hidden">
+        <div class="user-info">
+          <span class="status-dot dot-emerald"></span>
+          <div class="user-meta">
+            <span id="userEmail" class="user-email"></span>
+            <span id="userProject" class="user-sub"></span>
+          </div>
+        </div>
+        <button id="signOutBtn" class="text-btn text-danger" type="button">Sign out</button>
+      </div>
+    </section>
+
+    <!-- Page Detector Badge -->
+    <section class="card page-bar">
+      <div class="page-info">
+        <span id="pageDot" class="status-dot dot-slate"></span>
+        <div>
+          <p id="pageLabel" class="page-label">Detecting page…</p>
+          <p id="pageTarget" class="page-sub">Open Saved Posts or Applied Jobs</p>
+        </div>
+      </div>
+      <span id="itemCountBadge" class="count-badge">0 found</span>
+    </section>
+
+    <!-- Unsupported Page Guidance -->
+    <section id="unsupportedView" class="card empty-card hidden">
+      <p class="empty-title">Navigate to a supported LinkedIn page</p>
+      <p class="empty-sub">
+        Open either <strong>Saved Posts</strong> (syncs as <code>wishlist / To Apply</code>)
+        or <strong>Applied Jobs</strong> (syncs as <code>applied / Applied</code>).
+      </p>
+      <div class="quick-links">
+        <button id="openSavedPostsBtn" class="btn btn-secondary" type="button">Open Saved Posts</button>
+        <button id="openAppliedJobsBtn" class="btn btn-secondary" type="button">Open Applied Jobs</button>
+      </div>
+    </section>
+
+    <!-- Scrape Controls & Preview List -->
+    <section id="syncSection" class="sync-section hidden">
+      <div class="toolbar">
+        <label class="select-all">
+          <input id="selectAllCheckbox" type="checkbox" checked />
+          <span id="selectedCountText">0 selected</span>
+        </label>
+        <div class="toolbar-actions">
+          <button id="scrollLoadBtn" class="btn-chip" type="button" title="Scroll down to load more LinkedIn cards">
+            Scroll &amp; Load
+          </button>
+          <button id="rescanBtn" class="btn-chip" type="button" title="Re-scan current page">
+            Rescan
+          </button>
+        </div>
+      </div>
+
+      <div id="itemsList" class="items-list" role="list"></div>
+
+      <div class="sync-footer">
+        <button id="syncBtn" class="btn btn-primary btn-full" type="button" disabled>
+          Sync Selected to Cadence
+        </button>
+        <p id="lastSyncText" class="hint center"></p>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

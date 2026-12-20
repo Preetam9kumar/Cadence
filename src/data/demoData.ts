@@ -1,0 +1,226 @@
+import { Application, MomentumSettings, StreakState } from '../types/cadence';
+import { daysAgoIso, daysFromNowIso, toLocalDateKey } from '../utils/helpers';
+
+export function createDemoApplications(): Application[] {
+  return [
+    {
+      id: 'demo-linear',
+      company: 'Linear',
+      domain: 'linear.app',
+      role: 'Senior Product Designer',
+      stage: 'interviewing',
+      salaryRange: '$195k – $230k',
+      location: 'Remote (US/EU)',
+      workMode: 'Remote',
+      jobUrl: 'https://linear.app/careers',
+      contactName: 'Maya Lin',
+      contactEmail: 'maya@linear.app',
+      excitement: 5,
+      nextAction: {
+        text: 'Prepare 20-min product craft walkthrough',
+        completed: false,
+      },
+      lastTouchedAt: daysAgoIso(2),
+      createdAt: daysAgoIso(11),
+      interviewDate: daysFromNowIso(2, 13),
+      notes: `### Loop Prep\n- Focus on interaction latency, keyboard-first workflows, and crisp visual hierarchy.\n- Ask about how design and engineering collaborate on Cycle planning.\n\n### Comp Notes\n- Target base ~$210k + equity.`,
+      stageHistory: [
+        { stage: 'wishlist', date: daysAgoIso(11) },
+        { stage: 'applied', date: daysAgoIso(6) },
+        { stage: 'interviewing', date: daysAgoIso(2) },
+      ],
+    },
+    {
+      id: 'demo-vercel',
+      company: 'Vercel',
+      domain: 'vercel.com',
+      role: 'Staff Frontend Engineer',
+      stage: 'applied',
+      salaryRange: '$210k – $255k',
+      location: 'Remote',
+      workMode: 'Remote',
+      jobUrl: 'https://vercel.com/careers',
+      contactName: 'Jordan Vance',
+      contactEmail: 'jordan.v@vercel.com',
+      excitement: 5,
+      nextAction: {
+        text: 'Send note to engineering manager on DX work',
+        completed: false,
+      },
+      lastTouchedAt: daysAgoIso(6),
+      createdAt: daysAgoIso(6),
+      notes: `### Angle\n- Highlight build-time optimization case study & streaming UI architecture.\n- Mention Next.js App Router performance benchmarks.`,
+      stageHistory: [
+        { stage: 'wishlist', date: daysAgoIso(8) },
+        { stage: 'applied', date: daysAgoIso(6) },
+      ],
+    },
+    {
+      id: 'demo-stripe',
+      company: 'Stripe',
+      domain: 'stripe.com',
+      role: 'Product Engineer, Checkout',
+      stage: 'offer',
+      salaryRange: '$220k – $265k',
+      location: 'San Francisco, CA',
+      workMode: 'Hybrid',
+      jobUrl: 'https://stripe.com/jobs',
+      contactName: 'Elena Rostova',
+      contactEmail: 'elena@stripe.com',
+      excitement: 5,
+      nextAction: {
+        text: 'Review equity schedule & signing bonus',
+        completed: false,
+      },
+      lastTouchedAt: daysAgoIso(1),
+      createdAt: daysAgoIso(24),
+      interviewDate: daysAgoIso(4).slice(0, 16),
+      notes: `### Offer Details\n- Base: $235k\n- Annual Equity: $95k\n- Signing: $25k\n\n### Questions\n- Confirm hybrid cadence (Tue/Wed/Thu in SF) and relocation timeline.`,
+      stageHistory: [
+        { stage: 'wishlist', date: daysAgoIso(24) },
+        { stage: 'applied', date: daysAgoIso(21) },
+        { stage: 'interviewing', date: daysAgoIso(12) },
+        { stage: 'offer', date: daysAgoIso(1) },
+      ],
+    },
+    {
+      id: 'demo-figma',
+      company: 'Figma',
+      domain: 'figma.com',
+      role: 'Design Engineer, Canvas UI',
+      stage: 'interviewing',
+      salaryRange: '$190k – $235k',
+      location: 'San Francisco, CA',
+      workMode: 'Hybrid',
+      jobUrl: 'https://figma.com/careers',
+      contactName: 'Marcus Chen',
+      contactEmail: 'mchen@figma.com',
+      excitement: 4,
+      nextAction: {
+        text: 'Follow up with recruiter on final loop',
+        completed: false,
+      },
+      lastTouchedAt: daysAgoIso(15),
+      createdAt: daysAgoIso(20),
+      interviewDate: daysFromNowIso(5, 11),
+      notes: `### Technical Screen Notes\n- Passed WebGL / pointer-event architecture screen.\n- Waiting on final loop scheduling — overdue for a gentle nudge!`,
+      stageHistory: [
+        { stage: 'wishlist', date: daysAgoIso(20) },
+        { stage: 'applied', date: daysAgoIso(18) },
+        { stage: 'interviewing', date: daysAgoIso(15) },
+      ],
+    },
+    {
+      id: 'demo-anthropic',
+      company: 'Anthropic',
+      domain: 'anthropic.com',
+      role: 'Frontend Engineer, Claude Web',
+      stage: 'applied',
+      salaryRange: '$230k – $290k',
+      location: 'San Francisco, CA',
+      workMode: 'Hybrid',
+      jobUrl: 'https://anthropic.com/careers',
+      contactName: 'Hiring Team',
+      excitement: 5,
+      nextAction: {
+        text: 'Polish interactive streaming artifact demo',
+        completed: true,
+      },
+      lastTouchedAt: daysAgoIso(3),
+      createdAt: daysAgoIso(3),
+      notes: `### Why Anthropic\n- High-leverage AI interface craft, real-time token streaming UX, and thoughtful safety-first product culture.`,
+      stageHistory: [
+        { stage: 'applied', date: daysAgoIso(3) },
+      ],
+    },
+    {
+      id: 'demo-notion',
+      company: 'Notion',
+      domain: 'notion.so',
+      role: 'Senior Design Systems Engineer',
+      stage: 'applied',
+      salaryRange: '$185k – $225k',
+      location: 'New York, NY',
+      workMode: 'Hybrid',
+      jobUrl: 'https://notion.so/careers',
+      contactName: 'Priya Patel',
+      excitement: 4,
+      nextAction: {
+        text: 'Share accessibility token audit case study',
+        completed: false,
+      },
+      lastTouchedAt: daysAgoIso(5),
+      createdAt: daysAgoIso(5),
+      notes: `### Prep\n- Review Notion's block editor keyboard navigation and multi-theme token architecture.`,
+      stageHistory: [
+        { stage: 'wishlist', date: daysAgoIso(6) },
+        { stage: 'applied', date: daysAgoIso(5) },
+      ],
+    },
+    {
+      id: 'demo-raycast',
+      company: 'Raycast',
+      domain: 'raycast.com',
+      role: 'Product Engineer (Web & Extensions)',
+      stage: 'wishlist',
+      salaryRange: '$165k – $200k',
+      location: 'Remote (US/EU)',
+      workMode: 'Remote',
+      jobUrl: 'https://raycast.com/jobs',
+      excitement: 4,
+      nextAction: {
+        text: 'Tailor resume & record 90s Loom intro',
+        completed: false,
+      },
+      lastTouchedAt: daysAgoIso(2),
+      createdAt: daysAgoIso(2),
+      notes: `### Application Checklist\n- Build a small Raycast extension over the weekend to include in the cover note.`,
+      stageHistory: [{ stage: 'wishlist', date: daysAgoIso(2) }],
+    },
+    {
+      id: 'demo-arc',
+      company: 'The Browser Company',
+      domain: 'thebrowser.company',
+      role: 'Product Designer, Core Experience',
+      stage: 'closed',
+      salaryRange: '$180k – $215k',
+      location: 'New York, NY',
+      workMode: 'Remote',
+      jobUrl: 'https://thebrowser.company',
+      excitement: 3,
+      nextAction: {
+        text: 'Archive feedback notes for next cycle',
+        completed: true,
+      },
+      lastTouchedAt: daysAgoIso(18),
+      createdAt: daysAgoIso(32),
+      notes: `### Retro\n- Great portfolio chat; team paused headcount for Q4. Keep warm contact for spring.`,
+      stageHistory: [
+        { stage: 'wishlist', date: daysAgoIso(32) },
+        { stage: 'applied', date: daysAgoIso(29) },
+        { stage: 'interviewing', date: daysAgoIso(23) },
+        { stage: 'closed', date: daysAgoIso(18) },
+      ],
+    },
+  ];
+}
+
+export const DEFAULT_SETTINGS: MomentumSettings = {
+  weeklyGoal: 5,
+  theme: 'dark',
+  userName: 'Alex',
+};
+
+export function createDemoStreak(): StreakState {
+  const activeDates: string[] = [];
+  for (let i = 5; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    activeDates.push(toLocalDateKey(d));
+  }
+  return {
+    currentStreak: 6,
+    lastActiveDate: toLocalDateKey(new Date()),
+    activeDates,
+  };
+}
